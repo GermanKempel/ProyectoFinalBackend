@@ -1,7 +1,7 @@
 import winston from 'winston';
 // import config from '../config/config.js';
 
-const { ENVIRONMENT } = process.env.NODE_ENV;
+const ENVIRONMENT = process.env.NODE_ENV;
 
 const customLevelOptions = {
   levels: {

@@ -1,4 +1,5 @@
 import { transporter } from '../utils.js'
+import logger from '../utils/loggers.js'
 
 export const sendMail = async (email) => {
   try {

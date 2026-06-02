@@ -17,6 +17,9 @@ export const transporter = nodemailer.createTransport({
   auth: {
     user: userMail,
     pass: passMail
+  },
+  tls: {
+    rejectUnauthorized: false
   }
 })
 
