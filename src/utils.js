@@ -74,6 +74,16 @@ export const passportCall = (strategy) => {
   }
 }
 
+export const optionalPassportCall = (strategy) => {
+  return async (req, res, next) => {
+    passport.authenticate(strategy, function (err, user) {
+      if (err) return next(err);
+      if (user) req.user = user;
+      next();
+    })(req, res, next)
+  }
+}
+
 export const authorization = (role) => {
   return async (req, res, next) => {
     if (req.user.role != role) return res.status(403).send({ error: 'Not permissions' });

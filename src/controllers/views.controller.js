@@ -92,7 +92,7 @@ const renderProducts = async (req, res) => {
     const user = req.user;
     const { page = 1, limit = 10 } = req.query;
     const products = await productsService.getPaginatedProducts(page, limit);
-    res.render('products', { products, cartId: user.cart });
+    res.render('products', { products, cartId: user?.cart ?? null, isLoggedIn: !!user });
   } catch (error) {
     logger.info('Error trying to get paginated products', error);
     res.status(500).send('Internal Server Error');

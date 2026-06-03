@@ -7,9 +7,13 @@
       <h1 class="text-2xl font-semibold text-gray-800">Nuestra carta</h1>
       <p class="text-sm text-gray-400 mt-1">{{products.totalDocs}} productos disponibles</p>
     </div>
+    {{#if isLoggedIn}}
     <button id="logout-button" class="text-sm text-gray-500 hover:text-primary transition-colors">
       Cerrar sesión
     </button>
+    {{else}}
+    <a href="/login" class="text-sm text-primary font-medium hover:underline">Iniciar sesión</a>
+    {{/if}}
   </div>
 </div>
 
@@ -41,6 +45,7 @@
           <span class="text-xs text-gray-400">Stock: {{stock}}</span>
         </div>
 
+        {{#if ../isLoggedIn}}
         <div class="flex items-center gap-2">
           <input
             id="quantity-{{id}}"
@@ -49,17 +54,22 @@
             min="1"
             value="1"
           />
-          <button 
+          <button
             class="purchase-button flex-1 bg-primary text-white text-sm py-2 rounded-xl hover:bg-red-600 transition-colors font-medium"
           >
             + Agregar
           </button>
-          <button 
+          <button
             class="finalizar-compra-button bg-secondary text-white text-sm px-3 py-2 rounded-xl hover:bg-orange-500 transition-colors"
           >
             ✓ Comprar
           </button>
         </div>
+        {{else}}
+        <a href="/login" class="block w-full text-center border border-gray-200 text-gray-400 text-sm py-2 rounded-xl hover:border-primary hover:text-primary transition-colors">
+          Iniciá sesión para pedir
+        </a>
+        {{/if}}
       </div>
 
     </div>

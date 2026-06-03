@@ -38,7 +38,7 @@ document.addEventListener("click", async (e) => {
 
 // Logout
 const logoutButton = document.getElementById("logout-button");
-logoutButton.addEventListener("click", async (e) => {
+logoutButton?.addEventListener("click", async (e) => {
   e.preventDefault();
   const response = await fetch("/api/sessions/logout", {
     method: "POST",
