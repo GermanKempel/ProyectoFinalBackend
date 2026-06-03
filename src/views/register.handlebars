@@ -1,23 +1,72 @@
-<div>
-  <h1>Registro</h1>
-  <form id="registerForm">
-    <label>Nombre</label>
-    <input name="first_name" />
-    <br />
-    <label>Apellido</label>
-    <input name="last_name" />
-    <br />
-    <label>Email</label>
-    <input name="email" />
-    <br />
-    <label>Edad</label>
-    <input name="age" />
-    <br />
-    <label>Contraseña</label>
-    <input type="password" />
+<div class="min-h-screen bg-cream flex items-center justify-center px-4 py-12">
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 w-full max-w-md p-8">
 
-    <input type="submit" />
-  </form>
-  <p>¿Ya tienes una cuenta? <a href="/login">Ingresa aquí</a></p>
+    <div class="text-center mb-8">
+      <a href="/" class="text-3xl font-semibold">
+        <span class="text-primary">GK</span><span class="text-secondary">eats</span>
+      </a>
+      <p class="text-gray-400 text-sm mt-2">Creá tu cuenta</p>
+    </div>
+
+    <form id="registerForm" class="space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm font-medium text-gray-700 block mb-1">Nombre</label>
+          <input 
+            name="first_name"
+            placeholder="Juan"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+          />
+        </div>
+        <div>
+          <label class="text-sm font-medium text-gray-700 block mb-1">Apellido</label>
+          <input 
+            name="last_name"
+            placeholder="Pérez"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+          />
+        </div>
+      </div>
+      <div>
+        <label class="text-sm font-medium text-gray-700 block mb-1">Email</label>
+        <input 
+          name="email"
+          type="email"
+          placeholder="tu@email.com"
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+        />
+      </div>
+      <div>
+        <label class="text-sm font-medium text-gray-700 block mb-1">Edad</label>
+        <input 
+          name="age"
+          type="number"
+          placeholder="25"
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+        />
+      </div>
+      <div>
+        <label class="text-sm font-medium text-gray-700 block mb-1">Contraseña</label>
+        <input 
+          name="password"
+          type="password"
+          placeholder="••••••••"
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+        />
+      </div>
+      <button 
+        type="submit"
+        class="w-full bg-primary text-white py-3 rounded-xl font-medium hover:bg-red-600 transition-colors"
+      >
+        Crear cuenta
+      </button>
+    </form>
+
+    <p class="text-center text-sm text-gray-400 mt-6">
+      ¿Ya tenés cuenta? 
+      <a href="/login" class="text-primary font-medium hover:underline">Ingresá</a>
+    </p>
+
+  </div>
 </div>
 <script src="/js/register.js"></script>
