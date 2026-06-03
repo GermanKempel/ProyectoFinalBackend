@@ -7,9 +7,9 @@ const router = toAsyncRouter(Router());
 
 router.post('/', saveProduct, authorization('admin'));
 router.get('/', getAllProducts);
+router.get('/mockingProducts', getMockingProducts);  // ← subir antes de /:pid
 router.get('/:pid', getProductById);
 router.put('/:pid', updateProduct, authorization('admin'));
 router.delete('/:pid', deleteProduct, authorization('admin'));
-router.get('/mockingProducts', getMockingProducts);
 
 export default router;

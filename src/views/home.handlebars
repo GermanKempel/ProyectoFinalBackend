@@ -1,26 +1,64 @@
-<html>
-  <head>
-    <title>Home</title>
-  </head>
-  <body>
-    <h1>Bienvenido a GKecommerce</h1>
-    <br />
-    <a href="/login">Ingrese su usuario o registrese para poder comprar</a>
-    <br />
-    <h1>Lista de productos</h1>
-    <ul>
-      {{#each products.docs}}
-        <br />
-        <li>Title: {{title}}</li>
-        <li>Description: {{description}}</li>
-        <li>Code: {{code}}</li>
-        <li>Price: {{price}}</li>
-        <li>Status: {{status}}</li>
-        <li>Stock: {{stock}}</li>
-        <li>Category: {{category}}</li>
-        <li>Id: {{id}}</li>
-        <br />
-      {{/each}}
-    </ul>
-  </body>
-</html>
+<!-- Hero -->
+<section class="bg-gradient-to-r from-primary to-secondary py-16 px-4">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+    <div class="text-white max-w-lg">
+      <h1 class="text-4xl font-semibold leading-tight mb-4">
+        Sabores que<br/>enamoran 🍕
+      </h1>
+      <p class="text-white/80 text-lg mb-8 leading-relaxed">
+        Empanadas, pizzas y dulces hechos con amor.<br/>Pedí online y retirá listo.
+      </p>
+      <a href="/products" class="bg-white text-primary font-medium px-8 py-3 rounded-full hover:shadow-lg transition-all inline-block">
+        Ver carta →
+      </a>
+    </div>
+    <div class="text-9xl">🍕</div>
+  </div>
+</section>
+
+<!-- Categorías -->
+<section class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-semibold mb-6">¿Qué se te antoja?</h2>
+  <div class="grid grid-cols-3 gap-4">
+    <a href="/products?category=empanadas" class="bg-white border border-gray-100 rounded-2xl p-6 text-center hover:border-secondary hover:shadow-md transition-all">
+      <div class="text-5xl mb-3">🥟</div>
+      <div class="font-medium text-gray-800">Empanadas</div>
+      <div class="text-sm text-gray-400 mt-1">Docenas y medias docenas</div>
+    </a>
+    <a href="/products?category=pizzas" class="bg-white border border-gray-100 rounded-2xl p-6 text-center hover:border-secondary hover:shadow-md transition-all">
+      <div class="text-5xl mb-3">🍕</div>
+      <div class="font-medium text-gray-800">Pizzas</div>
+      <div class="text-sm text-gray-400 mt-1">Al molde y a la piedra</div>
+    </a>
+    <a href="/products?category=dulces" class="bg-white border border-gray-100 rounded-2xl p-6 text-center hover:border-secondary hover:shadow-md transition-all">
+      <div class="text-5xl mb-3">🍰</div>
+      <div class="font-medium text-gray-800">Dulces</div>
+      <div class="text-sm text-gray-400 mt-1">Tortas, facturas y más</div>
+    </a>
+  </div>
+</section>
+
+<!-- Productos destacados -->
+<section class="max-w-6xl mx-auto px-4 pb-16">
+  <h2 class="text-2xl font-semibold mb-6">Más pedidos</h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    {{#each products.docs}}
+<div class="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-all">
+  <div class="bg-orange-50 h-32 flex items-center justify-center text-5xl">
+    🍽️
+  </div>
+  <div class="p-4">
+    <span class="bg-orange-50 text-secondary text-xs px-2 py-1 rounded-full">{{category}}</span>
+    <h3 class="font-medium text-gray-800 mt-2 mb-1">{{title}}</h3>
+    <p class="text-xs text-gray-400 mb-3 line-clamp-2">{{description}}</p>
+    <div class="flex items-center justify-between">
+      <span class="text-primary font-semibold">${{price}}</span>
+      <a href="/carts/add/{{id}}" class="bg-primary text-white text-xs px-3 py-1.5 rounded-full hover:bg-red-600 transition-colors">
+        + Agregar
+      </a>
+    </div>
+  </div>
+</div>
+{{/each}}
+  </div>
+</section>
