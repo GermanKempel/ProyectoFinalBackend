@@ -1,82 +1,144 @@
-const deleteButton = document.getElementById("delete");
-const buyButton = document.getElementById("buy");
+const cartId = window.location.pathname.split("/")[2];
+const modal = document.getElementById("payment-modal");
+const confirmBtn = document.getElementById("confirm-payment");
+const cancelBtn = document.getElementById("cancel-payment");
+const modalTotal = document.getElementById("modal-total");
+let selectedMethod = null;
 
+function recalcTotal() {
+  let total = 0;
+  document.querySelectorAll(".product").forEach((row) => {
+    const price = parseFloat(row.dataset.price);
+    const qty = parseInt(row.querySelector(".qty-value").textContent);
+    row.querySelector(".subtotal").textContent = `$${(price * qty).toFixed(2)}`;
+    total += price * qty;
+  });
+  const totalEl = document.getElementById("total-price");
+  if (totalEl) totalEl.textContent = total.toFixed(2);
+  return total;
+}
 
-deleteButton.addEventListener("click", async (e) => {
-  if (e.target.classList.contains("delete-btn")) {
+recalcTotal();
+
+function openModal() {
+  selectedMethod = null;
+  confirmBtn.disabled = true;
+  document.querySelectorAll(".payment-option").forEach((btn) => btn.classList.remove("border-primary", "bg-orange-50"));
+  modalTotal.textContent = document.getElementById("total-price").textContent;
+  modal.classList.remove("hidden");
+}
+
+function closeModal() {
+  modal.classList.add("hidden");
+}
+
+document.addEventListener("click", async (e) => {
+
+  // Abrir modal de pago
+  if (e.target.id === "buy" || e.target.closest("#buy")) {
     e.preventDefault();
-
-    const cartId = window.location.pathname.split("/")[2];
-    const productId = e.target.closest(".product").dataset.productId;
-
-    console.log("Removing product", productId, cartId);
-
-    const response = await fetch(`/api/carts/${cartId}/products/${productId}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-      }
-    });
-
-    const data = await response.json();
-
-    console.log(data, response);
-
-    if (response.ok) {
-      alert("Producto eliminado")
-      window.location.reload()
-      console.log("Product removed from cart successfully", data.result);
-    } else {
-      console.error("Error removing product from cart", data.message);
-    }
+    openModal();
+    return;
   }
-});
 
+  // Seleccionar medio de pago
+  if (e.target.closest(".payment-option")) {
+    const btn = e.target.closest(".payment-option");
+    document.querySelectorAll(".payment-option").forEach((b) => b.classList.remove("border-primary", "bg-orange-50"));
+    btn.classList.add("border-primary", "bg-orange-50");
+    selectedMethod = btn.dataset.method;
+    confirmBtn.disabled = false;
+    return;
+  }
 
-
-buyButton.addEventListener("click", async (e) => {
-  if (e.target.classList.contains("buy-btn")) {
+  // Confirmar pago
+  if (e.target.id === "confirm-payment") {
     e.preventDefault();
-
-    const cartId = window.location.pathname.split("/")[2];
-    console.log(cartId);
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = "Procesando...";
 
     const response = await fetch(`/api/carts/${cartId}/purchase`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ paymentMethod: selectedMethod }),
     });
 
     const data = await response.json();
 
     if (response.ok) {
-
-      alert("Gracias por su compra, se le ha enviado un mail con su ticket")
-
-      const sendMailTicketResponse = await fetch(`/api/sessions/send-mail-ticket`, {
+      await fetch(`/api/sessions/send-mail-ticket`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ticket: data.ticket }),
       });
-
-      const sendMailTicketData = await sendMailTicketResponse.json();
-
-      if (sendMailTicketResponse.ok) {
-        console.log("Mail ticket sent successfully", sendMailTicketData.message);
-      } else {
-        console.error("Error sending mail ticket", sendMailTicketData.message);
-      }
-
-      window.location.replace(`/products`);
-      console.log("Cart purchased successfully", data.ticket, data.cart);
+      closeModal();
+      alert("Compra confirmada. Te enviamos el ticket por mail.");
+      window.location.replace("/products");
     } else {
-      console.error("Error purchasing cart", data.message);
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = "Confirmar pago →";
+      alert("Error al procesar la compra");
     }
+    return;
+  }
+
+  // Cancelar modal
+  if (e.target.id === "cancel-payment" || e.target.id === "modal-backdrop") {
+    closeModal();
+    return;
+  }
+
+  // Eliminar producto
+  if (e.target.classList.contains("delete-btn")) {
+    e.preventDefault();
+    const row = e.target.closest(".product");
+    const productId = row.dataset.productId;
+
+    const response = await fetch(`/api/carts/${cartId}/products/${productId}`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (response.ok) {
+      window.location.reload();
+    } else {
+      alert("Error al eliminar el producto");
+    }
+    return;
+  }
+
+  // Disminuir cantidad
+  if (e.target.classList.contains("qty-minus")) {
+    const row = e.target.closest(".product");
+    const qtyEl = row.querySelector(".qty-value");
+    const current = parseInt(qtyEl.textContent);
+    if (current <= 1) return;
+    await updateQuantity(row, qtyEl, current - 1);
+    return;
+  }
+
+  // Aumentar cantidad
+  if (e.target.classList.contains("qty-plus")) {
+    const row = e.target.closest(".product");
+    const qtyEl = row.querySelector(".qty-value");
+    await updateQuantity(row, qtyEl, parseInt(qtyEl.textContent) + 1);
+    return;
   }
 });
+
+async function updateQuantity(row, qtyEl, newQty) {
+  const productId = row.dataset.productId;
+
+  const response = await fetch(`/api/carts/${cartId}/products/${productId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ quantity: newQty }),
+  });
+
+  if (response.ok) {
+    qtyEl.textContent = newQty;
+    recalcTotal();
+  } else {
+    alert("Error al actualizar la cantidad");
+  }
+}

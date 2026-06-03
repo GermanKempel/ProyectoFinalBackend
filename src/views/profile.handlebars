@@ -36,6 +36,9 @@
       <a href="/products" class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium hover:bg-red-600 transition-colors mb-3">
         Ver carta
       </a>
+      <a href="/carts/{{user.cart}}" class="block w-full text-center border border-gray-200 text-gray-500 py-3 rounded-xl font-medium hover:border-primary hover:text-primary transition-colors mb-3">
+        Ver carrito
+      </a>
       <form action="/api/sessions/logout" method="POST">
         <button type="submit" class="block w-full text-center border border-gray-200 text-gray-500 py-3 rounded-xl font-medium hover:border-primary hover:text-primary transition-colors">
           Cerrar sesión
