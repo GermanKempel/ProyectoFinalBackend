@@ -17,6 +17,7 @@ import { addLogger } from "./utils/loggers.js";
 import errorHandler from "./middlewares/errors/index.js";
 import swaggerJsDoc from 'swagger-jsdoc';
 import swaggerUiExpress from 'swagger-ui-express';
+import jwt from 'jsonwebtoken';
 
 const app = express();
 
@@ -62,6 +63,21 @@ app.set('view engine', 'handlebars');
 initializePassport();
 app.use(passport.initialize());
 app.use(passport.session());
+
+app.use((req, res, next) => {
+  try {
+    const token = req.cookies?.['coderCookie'];
+    if (token) {
+      const decoded = jwt.verify(token, process.env.PRIVATE_KEY);
+      res.locals.user = decoded.user || null;
+    } else {
+      res.locals.user = null;
+    }
+  } catch {
+    res.locals.user = null;
+  }
+  next();
+});
 
 app.use('/', viewsRouter)
 app.use("/api/products", productsRouter);

@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { authorization, passportCall } from '../utils.js';
-import { renderProducts, renderHomePage, renderRegisterPage, renderCartPage, renderLoginPage, renderProductById, renderRealtimeProducts, renderResetPasswordPage, renderUsersPage } from '../controllers/views.controller.js';
-
+import { renderProducts, renderHomePage, renderRegisterPage, renderCartPage, renderLoginPage, renderProductById, renderRealtimeProducts, renderResetPasswordPage, renderUsersPage, renderProfilePage } from '../controllers/views.controller.js';
 
 const router = Router();
 
@@ -15,5 +14,6 @@ router.get('/login', renderLoginPage);
 router.get('/', renderHomePage);
 router.get('/reset-pass', renderResetPasswordPage);
 router.get('/users', renderUsersPage, authorization('admin'))
+router.get('/profile', passportCall('jwt'), renderProfilePage);
 
 export default router;

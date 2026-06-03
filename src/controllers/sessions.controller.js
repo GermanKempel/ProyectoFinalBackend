@@ -177,11 +177,11 @@ const logout = async (req, res) => {
     user.last_connection = new Date();
     await usersService.update(user._id, user);
 
-    req.session.destroy()
+    req.session.destroy();
     res.clearCookie('coderCookie');
-    delete req.user
+    delete req.user;
 
-    res.send({ status: 'success', message: 'User logged out' });
+    return res.redirect('/login');
   } catch (error) {
     logger.info('Error trying to logout user', error);
     res.status(500).send({ status: 'error', error: 'User not logged out' });

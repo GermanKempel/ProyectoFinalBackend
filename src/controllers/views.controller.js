@@ -99,6 +99,15 @@ const renderProducts = async (req, res) => {
   }
 }
 
+const renderProfilePage = (req, res) => {
+  try {
+    res.render('profile', { user: req.user });
+  } catch (error) {
+    logger.info('Error trying to get profile page', error);
+    res.status(500).send('Internal Server Error');
+  }
+}
+
 export {
   renderProducts,
   renderHomePage,
@@ -109,4 +118,5 @@ export {
   renderCartPage,
   renderProductById,
   renderRealtimeProducts,
+  renderProfilePage,
 };
